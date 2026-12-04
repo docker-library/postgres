@@ -1,6 +1,6 @@
 {
   "19": {
-    "alpine": "3.24",
+    "alpine": "3.25",
     "debian": "trixie",
     "trixie": {
       "version": "19.0-2.pgdg13+1",
@@ -14,8 +14,8 @@
     "variants": [
       "trixie",
       "bookworm",
-      "alpine3.24",
-      "alpine3.23"
+      "alpine3.25",
+      "alpine3.24"
     ],
     "bookworm": {
       "version": "19.0-2.pgdg12+1",
@@ -30,7 +30,7 @@
     "major": 19
   },
   "18": {
-    "alpine": "3.24",
+    "alpine": "3.25",
     "debian": "trixie",
     "trixie": {
       "version": "18.7-1.pgdg13+5",
@@ -44,8 +44,8 @@
     "variants": [
       "trixie",
       "bookworm",
-      "alpine3.24",
-      "alpine3.23"
+      "alpine3.25",
+      "alpine3.24"
     ],
     "bookworm": {
       "version": "18.7-1.pgdg12+5",
@@ -60,7 +60,7 @@
     "major": 18
   },
   "17": {
-    "alpine": "3.24",
+    "alpine": "3.25",
     "debian": "trixie",
     "trixie": {
       "version": "17.12-1.pgdg13+1",
@@ -74,8 +74,8 @@
     "variants": [
       "trixie",
       "bookworm",
-      "alpine3.24",
-      "alpine3.23"
+      "alpine3.25",
+      "alpine3.24"
     ],
     "bookworm": {
       "version": "17.12-1.pgdg12+1",
@@ -90,7 +90,7 @@
     "major": 17
   },
   "16": {
-    "alpine": "3.24",
+    "alpine": "3.25",
     "debian": "trixie",
     "trixie": {
       "version": "16.16-1.pgdg13+1",
@@ -104,8 +104,8 @@
     "variants": [
       "trixie",
       "bookworm",
-      "alpine3.24",
-      "alpine3.23"
+      "alpine3.25",
+      "alpine3.24"
     ],
     "bookworm": {
       "version": "16.16-1.pgdg12+1",
@@ -120,7 +120,7 @@
     "major": 16
   },
   "15": {
-    "alpine": "3.24",
+    "alpine": "3.25",
     "debian": "trixie",
     "trixie": {
       "version": "15.20-1.pgdg13+1",
@@ -134,8 +134,8 @@
     "variants": [
       "trixie",
       "bookworm",
-      "alpine3.24",
-      "alpine3.23"
+      "alpine3.25",
+      "alpine3.24"
     ],
     "bookworm": {
       "version": "15.20-1.pgdg12+1",
