@@ -9,7 +9,7 @@ FROM alpine:3.24
 # explicitly set user/group IDs
 RUN set -eux; \
 # 70 is the standard uid/gid for "postgres" in Alpine
-# https://git.alpinelinux.org/aports/tree/main/postgresql-common/postgresql-common.pre-install?h=3.22-stable
+# https://git.alpinelinux.org/aports/tree/main/postgresql-common/postgresql-common.pre-install?h=3.25-stable
 	addgroup -g 70 -S postgres; \
 	adduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \
 	\
@@ -60,8 +60,8 @@ ENV PG_VERSION 17.12
 ENV PG_SHA256 9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55
 
 ENV DOCKER_PG_LLVM_DEPS \
-		llvm21-dev \
-		clang21
+		llvm22-dev \
+		clang22
 
 RUN set -eux; \
 	\
@@ -117,10 +117,10 @@ RUN set -eux; \
 	mv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \
 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; \
 	\
-# https://git.alpinelinux.org/aports/tree/community/postgresql15/APKBUILD?h=3.22-stable#n176 ("export LLVM_CONFIG")
-	export LLVM_CONFIG="/usr/lib/llvm21/bin/llvm-config"; \
-# https://git.alpinelinux.org/aports/tree/community/postgresql15/APKBUILD?h=3.22-stable#n180 ("older clang versions don't have a 'clang' exe anymore.")
-	export CLANG=clang-21; \
+# https://git.alpinelinux.org/aports/tree/main/postgresql19/APKBUILD?h=3.25-stable#n154 ("export LLVM_CONFIG")
+	export LLVM_CONFIG="/usr/lib/llvm22/bin/llvm-config"; \
+# https://git.alpinelinux.org/aports/tree/main/postgresql19/APKBUILD?h=3.25-stable#n158 ("older clang versions don't have a 'clang' exe anymore.")
+	export CLANG=clang-22; \
 	\
 # configure options mostly copying Debian:
 # https://salsa.debian.org/postgresql/postgresql-common/-/blob/6e26b5107295170cc8731a3acbf13228ea15941e/server/postgresql.mk#L32
@@ -174,7 +174,7 @@ RUN set -eux; \
 		zstd \
 # https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.16.0#ICU_data_split
 		icu-data-full \
-# https://git.alpinelinux.org/aports/tree/community/nss_wrapper/APKBUILD?h=3.22-stable#n7 ("ppc64le: test case segfaults")
+# https://git.alpinelinux.org/aports/tree/community/nss_wrapper/APKBUILD?h=3.25-stable#n7 ("ppc64le: test case segfaults")
 		$([ "$(apk --print-arch)" != 'ppc64le' ] && echo 'nss_wrapper') \
 	; \
 	apk del --no-network .build-deps; \
