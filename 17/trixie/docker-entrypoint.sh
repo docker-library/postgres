@@ -294,9 +294,12 @@ docker_temp_server_start() {
 
 	# internal start of server in order to allow setup using psql client
 	# does not listen on external TCP/IP and waits until start finishes
-	# does not archive WAL: no restore can use WAL written before the first base
-	# backup, and a slow archive_command would hold up docker_temp_server_stop
-	set -- "$@" -c listen_addresses='' -c archive_mode=off -p "${PGPORT:-5432}"
+	set -- "$@" -c listen_addresses='' -p "${PGPORT:-5432}"
+
+	# a new database has no base backup yet, so nothing can use its WAL (see #1439)
+	if [ -z "${DATABASE_ALREADY_EXISTS:-}" ]; then
+		set -- "$@" -c archive_mode=off
+	fi
 
 	# unset NOTIFY_SOCKET so the temporary server doesn't prematurely notify
 	# any process supervisor.
