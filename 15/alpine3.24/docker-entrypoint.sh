@@ -296,6 +296,11 @@ docker_temp_server_start() {
 	# does not listen on external TCP/IP and waits until start finishes
 	set -- "$@" -c listen_addresses='' -p "${PGPORT:-5432}"
 
+	# a new database has no base backup yet, so nothing can use its WAL (see #1439)
+	if [ -z "${DATABASE_ALREADY_EXISTS:-}" ]; then
+		set -- "$@" -c archive_mode=off
+	fi
+
 	# unset NOTIFY_SOCKET so the temporary server doesn't prematurely notify
 	# any process supervisor.
 	NOTIFY_SOCKET= \
